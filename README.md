@@ -2,18 +2,22 @@
 
 Framewise is an Android-first composition companion. Its floating guide layer is designed to sit above your existing camera app; it does not use the camera to take photos.
 
-## Status
+**Public source:** [github.com/kafka4666-wq/framewise-photo-coach-android](https://github.com/kafka4666-wq/framewise-photo-coach-android) (GPL-3.0-or-later). Manus remains the canonical mobile project; GitHub is a public code mirror.
 
-Prototype implementation. The composition UI, preference controls, local Expo native-module source, permission/config plugin, launcher artwork, and orientation-based local photo review are present. An Android development build and real-device/OEM test are still required. AI photo analysis is deliberately not enabled: the available model catalog does not expose verified image-input support or pricing, so no photo-upload or AI call is made. GitHub mirroring and release signing remain to be completed.
+## Current status
 
-## Android development build
+The composition UI, local Expo native-module source, Android permission/config plugin, launcher artwork, and orientation-based local photo review are present. An Android development build and real-device/OEM test are still required. AI photo analysis is deliberately disabled because the available model catalog does not expose verified image-input support or pricing, so no photo-upload or AI call is made.
 
-Install dependencies with `pnpm install`, then use the managed Expo development-build flow for this project. Expo Go cannot load the custom overlay module. On Android, enable “Display over other apps” for Framewise from the in-app explanation. The overlay is tap-through and uses a persistent notification; stop the guide from Framewise. Android version and manufacturer restrictions may limit availability.
+## Build and use on Android
 
-## Privacy
+Create an **Android APK (Personal Use)** from the Manus Dashboard’s Android build flow; that native build action must be started by the project owner in the Dashboard. Expo Go cannot load Framewise’s custom overlay module. Install the APK, open Framewise, allow **Display over other apps**, return to the app, choose a guide/preset and opacity/size, enable the guide, then open your stock camera. The transparent overlay is tap-through. Stop it from Framewise.
 
-Framewise does not request camera access and cannot inspect another app’s live camera preview. The photo-review route uses Android’s system photo picker and keeps the selected image on-device; its current suggestions use image orientation only. It does not upload, remotely store, or run AI analysis on the image.
+After taking a photo in your camera app, open **Review → Import a Photo**. The current prompts use image orientation only and remain on-device; they do not upload, persist, or run AI analysis on the photo.
 
-## License
+## GitHub Actions and configuration
 
-GNU GPL-3.0-or-later; see `LICENSE`.
+The public repository does not yet contain a GitHub Actions APK-build workflow. A GitHub-hosted Android build needs an Expo/EAS project linked to this app, an `EXPO_TOKEN` repository secret, and correct build-time public variables for the app’s API and OAuth endpoints/ID. Add secrets in GitHub **Settings → Secrets and variables → Actions**; do not commit secret values. Do not place server-only credentials such as `MANUS_API_KEY`, `MANUS_JWT_SECRET`, or the built-in LLM key in the public repository or Android bundle. The Manus Dashboard build is the ready path until EAS is linked.
+
+## Privacy and permissions
+
+Framewise does not request camera or microphone access and cannot inspect another app’s live camera preview. Android may restrict overlays over secure screens or on some manufacturer builds. The system photo picker grants the review screen access to the selected image only.
