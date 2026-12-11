@@ -1,0 +1,11 @@
+# TODO
+
+- [ ] **Use the stock camera with a passive overlay.** “I want to use it over my official camera app not use the created app to take photos.” Framewise must show composition guides above the selected stock camera app after the user grants Android’s display-over-other-apps permission; the overlay must not capture photos or request camera permission, and guide artwork must let shutter/control taps pass through. Explain that OEM and Android restrictions may affect overlay availability.
+
+- [ ] **Provide composition and leveling controls.** The user asked for an app “exactly like the one in the reel” and selected “2 — Overlay + after-shot photo coaching.” Provide selectable guides for thirds, centered subjects, safe/aspect framing, golden-ratio placement and subject targets, plus opacity/size controls and a visible level cue. Add quick presets for portrait, landscape, street, food and architecture without claiming live scene recognition.
+
+- [ ] **Review a photo after capture, not during stock-camera preview.** Allow the user to import/share a photo they already took in the stock camera, show a clear per-photo consent before any server analysis, then provide concise actionable composition advice. Do not store photo bytes or review results remotely; retain a local-only, optional history if implemented. Explain that Framewise cannot read the live viewfinder of another app.
+
+- [ ] **Add usability and privacy improvements.** Include a one-handed start/stop surface, a clear permission walkthrough and recovery state, saved guide preferences, accessible high-contrast overlay controls, and an explicit privacy/help screen. Keep the overlay quiet (no blocking camera controls or repeated animation) and show a useful retry/fallback state if photo analysis is unavailable.
+
+- [ ] **Prepare an open-source-ready Android project.** User preference: “preferably open source” and “using my GitHub account.” Include a license and setup/privacy documentation. Preserve Manus as the mobile project's canonical repository per platform requirements; publish a separate GitHub copy only if the account connector supports it, defaulting to private unless the user explicitly asks for a public repository.

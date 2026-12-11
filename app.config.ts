@@ -32,7 +32,7 @@ const env = {
   appSlug: "framewise",
   // S3 URL of the app logo - set this to the URL returned by generate_image when creating custom logo
   // Leave empty to use the default icon from assets/images/icon.png
-  logoUrl: "",
+  logoUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663973333780/oRNarNfsQIMpeHZe.png",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
   androidPackage: bundleId,
@@ -77,7 +77,7 @@ const config: ExpoConfig = {
   },
   android: {
     adaptiveIcon: {
-      backgroundColor: "#E6F4FE",
+      backgroundColor: "#111412",
       foregroundImage: "./assets/images/android-icon-foreground.png",
       backgroundImage: "./assets/images/android-icon-background.png",
       monochromeImage: "./assets/images/android-icon-monochrome.png",
@@ -85,6 +85,7 @@ const config: ExpoConfig = {
     predictiveBackGestureEnabled: false,
     package: env.androidPackage,
     permissions: ["POST_NOTIFICATIONS"],
+    blockedPermissions: ["android.permission.CAMERA", "android.permission.RECORD_AUDIO"],
     intentFilters: [
       {
         action: "VIEW",
@@ -107,6 +108,8 @@ const config: ExpoConfig = {
   plugins: [
     "expo-asset",
     "expo-router",
+    "./plugins/with-framewise-overlay",
+    ["expo-image-picker", { cameraPermission: false, photosPermission: false }],
     [
       "expo-audio",
       {
@@ -126,9 +129,9 @@ const config: ExpoConfig = {
         image: "./assets/images/splash-icon.png",
         imageWidth: 200,
         resizeMode: "contain",
-        backgroundColor: "#ffffff",
+        backgroundColor: "#111412",
         dark: {
-          backgroundColor: "#000000",
+          backgroundColor: "#111412",
         },
       },
     ],
